@@ -12,13 +12,19 @@
   <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="./" class="brand" id="brand-link" aria-label="Sauradeep Paul, Main Page">Sauradeep Paul</a>
+      <a href="./" class="brand" id="brand-link" aria-label="Sauradeep Paul, Main Page">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span>Sauradeep Paul</span>
+      </a>
       <nav class="nav-desktop" aria-label="Primary">
         <a href="./" class="nav-link" id="nav-home" aria-current="page">Home</a>
         <a href="resume/" class="nav-link" id="nav-resume">Resume</a>
@@ -37,6 +43,7 @@
         </svg>
       </button>
     </div>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <nav class="nav-mobile" id="nav-mobile" aria-label="Mobile" aria-hidden="true">
@@ -49,13 +56,29 @@
   </nav>
 
   <main>
-    <!-- Hero -->
+    <!-- Flagship Parallax Hero -->
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-watermark" data-parallax-mode="hero" data-parallax-speed="0.16" data-parallax-var="--px-y" aria-hidden="true">SAURADEEP</div>
       <div class="container hero-grid">
         <div class="hero-copy">
+          <div class="hero-meta-bar">
+            <span class="hero-coords">
+              <span class="status-dot" aria-hidden="true"></span>
+              Mountain View, CA · 37.3861° N
+            </span>
+            <span>9 Years Experience</span>
+          </div>
+
           <p class="hero-eyebrow">Awkwardly posing and saying:</p>
-          <h1 class="hero-title" id="hero-title">Hi and welcome to my website!</h1>
-          <div class="hero-rule" aria-hidden="true"></div>
+          <h1 class="hero-title" id="hero-title">
+            <span class="line-clip"><span class="line-inner">Hi and welcome</span></span>
+            <span class="line-clip"><span class="line-inner">to my website!</span></span>
+          </h1>
+
+          <p class="hero-tagline">
+            Just Documenting <strong>Stuff That I Care About</strong>
+          </p>
+
           <div class="hero-actions">
             <a href="contact-me/" class="btn btn--primary" id="hero-contact-cta">
               Contact Me
@@ -64,119 +87,206 @@
                 <path d="m13 5 7 7-7 7"></path>
               </svg>
             </a>
+            <a href="resume/" class="btn btn--outline" id="hero-resume-cta">
+              View Resume
+              <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7"></path>
+                <path d="M8 7h9v9"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-jump-row" aria-label="Quick sections">
+            <a href="#about" class="pill-link">01 · About</a>
+            <a href="#creative-preview" class="pill-link">02 · Creative</a>
+            <a href="#socials" class="pill-link">03 · Socials</a>
           </div>
         </div>
-        <div class="hero-media">
+
+        <div class="hero-media" data-parallax-mode="hero" data-parallax-speed="-0.08" data-parallax-desktop-only>
           <div class="portrait-frame">
-            <img src="assets/hero.jpg" width="1920" height="2560" alt="Sauradeep Paul smiling outdoors by a sunlit mountain lake" loading="eager" decoding="async">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tagline -->
-    <section class="tagline-band" aria-label="Tagline">
-      <div class="container reveal">
-        <h4 class="tagline-text">
-          Just Documenting <span class="tagline-caps">Stuff That I Care About</span>
-        </h4>
-      </div>
-    </section>
-
-    <!-- About Me -->
-    <section class="section" id="about" aria-labelledby="about-heading">
-      <div class="container editorial-grid reveal">
-        <aside class="editorial-aside">
-          <span class="section-index">01</span>
-          <h2 class="section-heading" id="about-heading">About Me</h2>
-        </aside>
-        <div class="prose">
-          <p>I am a software engineer based in the San Francisco Bay Area. As a results-oriented professional with 9 years of experience, I am passionate about delivering impactful products. My expertise spans Gen AI, mobile development, front-end, back-end, databases, and infrastructure. I take pride in owning the entire development lifecycle of services as I continuously seek opportunities to innovate with scaling and growth in mind.</p>
-          <p>I am a sucker for learning new things. I enjoy kickboxing, making music and sketching the most when I am not working. Apart from these I have a gained new interest in traveling. I love to go for a run or a swim. I have also been focusing on polishing my Japanese and Spanish. I can solve the Rubik's cube. I like space and history and anything that comes in between. I bet you have probably given up reading by now, but since you haven't here's an extra trivia: I absolutely love butter chicken!</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- LinkedIn Profile Badge Section (preserved section with clean fallback card) -->
-    <section class="linkedin-section" aria-label="LinkedIn Profile">
-      <div class="container reveal">
-        <a href="https://www.linkedin.com/in/sauradeeppaul?trk=profile-badge" target="_blank" rel="noopener noreferrer" class="linkedin-card" id="linkedin-profile-card">
-          <div class="linkedin-card-left">
-            <img src="assets/hero.jpg" alt="" class="linkedin-avatar" width="56" height="56" loading="lazy">
-            <div class="linkedin-meta">
-              <p class="linkedin-name">Sauradeep Paul</p>
-              <p class="linkedin-sub">linkedin.com/in/sauradeeppaul</p>
+            <div class="portrait-viewport">
+              <img
+                src="assets/hero.jpg"
+                width="1920"
+                height="2560"
+                alt="Sauradeep Paul smiling outdoors by a sunlit mountain lake"
+                loading="eager"
+                decoding="async"
+                data-parallax-mode="hero"
+                data-parallax-speed="0.06"
+                data-parallax-var="--px-img"
+              >
+            </div>
+            <div class="portrait-caption">
+              <span>SYS.PORTRAIT</span>
+              <span>SF BAY AREA</span>
             </div>
           </div>
-          <span class="linkedin-badge-mark">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
-            </svg>
-            LinkedIn
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:13px;height:13px">
-              <path d="M7 17 17 7"></path>
-              <path d="M8 7h9v9"></path>
-            </svg>
-          </span>
-        </a>
+        </div>
       </div>
     </section>
 
-    <!-- My Socials -->
-    <section class="section" id="socials" aria-labelledby="socials-heading">
-      <div class="container reveal">
-        <span class="section-index">02</span>
-        <h2 class="section-heading" id="socials-heading">My Socials</h2>
-        <div class="socials-row">
-          <a href="https://www.instagram.com/sawruhdeep/" target="_blank" rel="noopener noreferrer" class="social-tile" id="social-instagram" aria-label="Instagram Social Link">
-            <span class="social-tile-left">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-              </svg>
-              <span>
-                <span class="social-tile-name">Instagram</span>
-                <span class="social-tile-handle">@sawruhdeep</span>
-              </span>
-            </span>
-            <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- Bento Overview: About + Quick Access + Unified Socials -->
+    <section class="section section--bordered" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">01 / Overview</span>
+            <h2 class="section-heading" id="about-heading">About Me</h2>
+          </div>
+          <span class="mono-label">Software Engineer · Full Lifecycle</span>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Primary Bio Card -->
+          <article class="bento-card bento-about reveal">
+            <div class="prose">
+              <p>I am a software engineer based in the San Francisco Bay Area. As a results-oriented professional with 9 years of experience, I am passionate about delivering impactful products. My expertise spans Gen AI, mobile development, front-end, back-end, databases, and infrastructure. I take pride in owning the entire development lifecycle of services as I continuously seek opportunities to innovate with scaling and growth in mind.</p>
+              <p>I am a sucker for learning new things. I enjoy kickboxing, making music and sketching the most when I am not working. Apart from these I have a gained new interest in traveling. I love to go for a run or a swim. I have also been focusing on polishing my Japanese and Spanish. I can solve the Rubik's cube. I like space and history and anything that comes in between. I bet you have probably given up reading by now, but since you haven't here's an extra trivia: I absolutely love butter chicken!</p>
+            </div>
+            <div class="tag-row" aria-label="Core areas mentioned in bio">
+              <span class="tag">Gen AI</span>
+              <span class="tag">Mobile</span>
+              <span class="tag">Front-end</span>
+              <span class="tag">Back-end</span>
+              <span class="tag">Databases</span>
+              <span class="tag">Infrastructure</span>
+            </div>
+          </article>
+
+          <!-- Side Column: Stat + Resume Quick-Access -->
+          <div class="bento-side">
+            <div class="bento-card reveal">
+              <span class="mono-label">Experience</span>
+              <p class="stat-value">9+ yrs</p>
+              <p class="stat-desc">San Francisco Bay Area · owning services end-to-end with scaling and growth in mind.</p>
+            </div>
+
+            <a href="resume/" class="bento-card quick-card-link reveal" id="bento-resume-card">
+              <div class="quick-card-head">
+                <span class="mono-label">Document · Nov 2024</span>
+                <span class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M8 7h9v9"></path>
+                  </svg>
+                </span>
+              </div>
+              <div>
+                <h3 class="quick-card-title">My RESUME</h3>
+                <p class="stat-desc">Preview inline or download the PDF directly.</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Unified Socials Card (eliminates duplicate LinkedIn block) -->
+          <div class="bento-card bento-socials reveal" id="socials">
+            <div class="section-header" style="margin-bottom: 0;">
+              <div>
+                <span class="section-index" style="margin-bottom: 0.4rem;">03 / Connect</span>
+                <h2 class="quick-card-title" style="font-size: 1.5rem; margin: 0;">My Socials</h2>
+              </div>
+              <a href="contact-me/" class="pill-link">
+                sauradeep.paul@gmail.com
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
+              </a>
+            </div>
+
+            <div class="socials-grid">
+              <a href="https://www.instagram.com/sawruhdeep/" target="_blank" rel="noopener noreferrer" class="social-tile" id="social-instagram" aria-label="Instagram Social Link">
+                <span class="social-tile-left">
+                  <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                  </svg>
+                  <span>
+                    <span class="social-tile-name">Instagram</span>
+                    <span class="social-tile-handle">@sawruhdeep</span>
+                  </span>
+                </span>
+                <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
+              </a>
+
+              <a href="https://www.linkedin.com/in/sauradeeppaul/" target="_blank" rel="noopener noreferrer" class="social-tile" id="social-linkedin" aria-label="LinkedIn Social Link">
+                <span class="social-tile-left">
+                  <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect width="4" height="12" x="2" y="9"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                  <span>
+                    <span class="social-tile-name">LinkedIn</span>
+                    <span class="social-tile-handle">/in/sauradeeppaul</span>
+                  </span>
+                </span>
+                <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
+              </a>
+
+              <a href="https://www.youtube.com/sauradeeppaul" target="_blank" rel="noopener noreferrer" class="social-tile" id="social-youtube" aria-label="YouTube Social Link">
+                <span class="social-tile-left">
+                  <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
+                    <path d="m10 15 5-3-5-3z"></path>
+                  </svg>
+                  <span>
+                    <span class="social-tile-name">YouTube</span>
+                    <span class="social-tile-handle">@sauradeeppaul</span>
+                  </span>
+                </span>
+                <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creative Preview Parallax Strip -->
+    <section class="section section--bordered" id="creative-preview" aria-labelledby="creative-preview-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">02 / Showcase</span>
+            <h2 class="section-heading" id="creative-preview-heading">Creatives</h2>
+          </div>
+          <a href="creative-showcase/" class="btn btn--outline btn--sm" id="home-explore-creatives">
+            Explore full showcase
+            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7"></path>
               <path d="M8 7h9v9"></path>
             </svg>
           </a>
-          <a href="https://www.linkedin.com/in/sauradeeppaul/" target="_blank" rel="noopener noreferrer" class="social-tile" id="social-linkedin" aria-label="LinkedIn Social Link">
-            <span class="social-tile-left">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect width="4" height="12" x="2" y="9"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-              <span>
-                <span class="social-tile-name">LinkedIn</span>
-                <span class="social-tile-handle">/in/sauradeeppaul</span>
-              </span>
-            </span>
-            <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7"></path>
-              <path d="M8 7h9v9"></path>
-            </svg>
+        </div>
+
+        <div class="preview-strip">
+          <a href="creative-showcase/#artwork" class="preview-card reveal" data-parallax-speed="0.06" data-parallax-desktop-only aria-label="View Creative Showcase artwork">
+            <div class="preview-card-img">
+              <img src="assets/art-01.jpg" width="2560" height="1707" alt="Digital painting of a savannah sunset with acacia trees" loading="lazy" decoding="async">
+            </div>
           </a>
-          <a href="https://www.youtube.com/sauradeeppaul" target="_blank" rel="noopener noreferrer" class="social-tile" id="social-youtube" aria-label="YouTube Social Link">
-            <span class="social-tile-left">
-              <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
-                <path d="m10 15 5-3-5-3z"></path>
-              </svg>
-              <span>
-                <span class="social-tile-name">YouTube</span>
-                <span class="social-tile-handle">@sauradeeppaul</span>
-              </span>
-            </span>
-            <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7"></path>
-              <path d="M8 7h9v9"></path>
-            </svg>
+          <a href="creative-showcase/#artwork" class="preview-card reveal" data-parallax-speed="-0.08" data-parallax-desktop-only aria-label="View Creative Showcase artwork">
+            <div class="preview-card-img">
+              <img src="assets/art-02.jpg" width="2048" height="2048" alt="Digital painting of glowing pink mushrooms against a dark blue backdrop" loading="lazy" decoding="async">
+            </div>
+          </a>
+          <a href="creative-showcase/#artwork" class="preview-card reveal" data-parallax-speed="0.06" data-parallax-desktop-only aria-label="View Creative Showcase artwork">
+            <div class="preview-card-img">
+              <img src="assets/art-03.jpg" width="2560" height="1707" alt="Digital painting of the Milky Way sky over mountain silhouettes" loading="lazy" decoding="async">
+            </div>
           </a>
         </div>
       </div>
@@ -194,12 +304,6 @@
       </nav>
     </div>
   </footer>
-
-  <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" aria-live="polite">
-    <h4 id="cookie-title">This website uses cookies.</h4>
-    <p>This website uses cookies to analyze website traffic and optimize your website experience. By accepting, your data will be aggregated with all other user data.</p>
-    <button type="button" class="btn btn--primary btn--sm" id="cookie-accept">Accept</button>
-  </aside>
 
   <script src="app.js" defer></script>
 </body>

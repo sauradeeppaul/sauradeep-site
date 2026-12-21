@@ -1,17 +1,94 @@
-/* Sauradeep Paul — Lightweight interactions (no dependencies) */
+/* Sauradeep Paul — Lightweight interactions, scroll progress & parallax (zero deps) */
 (function () {
   "use strict";
 
   document.documentElement.classList.add("js");
 
-  // Sticky header border state
+  var prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Sticky header state + hairline scroll progress rail
   var header = document.querySelector(".site-header");
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle("is-scrolled", window.scrollY > 12);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+  var updateScrollChrome = function () {
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    if (header) {
+      header.classList.toggle("is-scrolled", scrollY > 12);
+    }
+    var doc = document.documentElement;
+    var maxScroll = doc.scrollHeight - window.innerHeight;
+    var progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+    doc.style.setProperty("--scroll-progress", progress.toFixed(4));
+  };
+
+  // GPU-accelerated multi-plane parallax engine
+  var parallaxNodes = Array.prototype.slice.call(
+    document.querySelectorAll("[data-parallax-speed]")
+  );
+  var updateParallax = function () {
+    if (prefersReduced || !parallaxNodes.length) return;
+    var vh = window.innerHeight || 800;
+    var wideScreen = window.innerWidth > 820;
+
+    parallaxNodes.forEach(function (el) {
+      var mode = el.getAttribute("data-parallax-mode") || "scroll";
+      var speed = parseFloat(el.getAttribute("data-parallax-speed") || "0");
+      var cssVar = el.getAttribute("data-parallax-var");
+
+      if (el.hasAttribute("data-parallax-desktop-only") && !wideScreen) {
+        if (cssVar) {
+          el.style.removeProperty(cssVar);
+        } else {
+          el.style.transform = "";
+        }
+        return;
+      }
+
+      var offset = 0;
+      if (mode === "hero") {
+        offset = (window.scrollY || 0) * speed;
+      } else {
+        var rect = el.getBoundingClientRect();
+        var center = rect.top + rect.height * 0.5;
+        offset = (center - vh * 0.5) * speed;
+      }
+
+      // Clamp subtle drift so layers never collide unpredictably
+      offset = Math.max(-72, Math.min(72, offset));
+
+      if (cssVar) {
+        el.style.setProperty(cssVar, offset.toFixed(2) + "px");
+      } else {
+        el.style.transform = "translate3d(0, " + offset.toFixed(2) + "px, 0)";
+      }
+    });
+  };
+
+  var rafPending = false;
+  var onScrollOrResize = function () {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(function () {
+      updateScrollChrome();
+      updateParallax();
+      rafPending = false;
+    });
+  };
+
+  window.addEventListener("scroll", onScrollOrResize, { passive: true });
+  window.addEventListener("resize", onScrollOrResize, { passive: true });
+  updateScrollChrome();
+  updateParallax();
+
+  // Cursor-tracking radial sheen on bento cards
+  var bentoCards = document.querySelectorAll(".bento-card");
+  if (!prefersReduced && bentoCards.length) {
+    bentoCards.forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", e.clientX - rect.left + "px");
+        card.style.setProperty("--my", e.clientY - rect.top + "px");
+      });
+    });
   }
 
   // Mobile navigation drawer
@@ -50,7 +127,7 @@
 
   // Gentle scroll reveal
   var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && reveals.length) {
+  if ("IntersectionObserver" in window && reveals.length && !prefersReduced) {
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -72,9 +149,14 @@
   }
 
   // Artwork Lightbox (Creative Showcase)
-  var galleryItems = Array.prototype.slice.call(
-    document.querySelectorAll("[data-lightbox-index]")
-  );
+  var galleryItems = Array.prototype.slice
+    .call(document.querySelectorAll("[data-lightbox-index]"))
+    .sort(function (a, b) {
+      return (
+        parseInt(a.getAttribute("data-lightbox-index"), 10) -
+        parseInt(b.getAttribute("data-lightbox-index"), 10)
+      );
+    });
   var lightbox = document.getElementById("lightbox");
   if (galleryItems.length && lightbox) {
     var lbImg = document.getElementById("lightbox-img");
@@ -113,9 +195,10 @@
       }
     };
 
-    galleryItems.forEach(function (btn, idx) {
+    galleryItems.forEach(function (btn) {
+      var idx = parseInt(btn.getAttribute("data-lightbox-index"), 10);
       btn.addEventListener("click", function () {
-        openLightbox(idx);
+        openLightbox(isNaN(idx) ? 0 : idx);
       });
     });
 
@@ -142,35 +225,15 @@
     copyBtn.addEventListener("click", function () {
       var email = copyBtn.getAttribute("data-email");
       if (!email) return;
+      var confirmCopy = function () {
+        copyBtn.textContent = "Copied ✓";
+        setTimeout(function () {
+          copyBtn.textContent = defaultLabel;
+        }, 1800);
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(function () {
-          copyBtn.textContent = "Copied";
-          setTimeout(function () {
-            copyBtn.textContent = defaultLabel;
-          }, 1800);
-        });
+        navigator.clipboard.writeText(email).then(confirmCopy).catch(function () {});
       }
     });
-  }
-
-  // Dismissible cookie banner (persisted in localStorage)
-  var cookieBanner = document.getElementById("cookie-banner");
-  var cookieAccept = document.getElementById("cookie-accept");
-  if (cookieBanner && cookieAccept) {
-    var key = "sauradeep_cookie_accepted";
-    try {
-      if (!window.localStorage.getItem(key)) {
-        cookieBanner.classList.add("is-visible");
-      }
-      cookieAccept.addEventListener("click", function () {
-        window.localStorage.setItem(key, "1");
-        cookieBanner.classList.remove("is-visible");
-      });
-    } catch (_err) {
-      cookieBanner.classList.add("is-visible");
-      cookieAccept.addEventListener("click", function () {
-        cookieBanner.classList.remove("is-visible");
-      });
-    }
   }
 })();
