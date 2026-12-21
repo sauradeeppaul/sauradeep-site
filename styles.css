@@ -718,6 +718,15 @@ main {
   border: 1px solid rgba(180, 156, 255, 0.28);
   background: linear-gradient(110deg, rgba(139, 109, 240, 0.12), rgba(99, 230, 211, 0.06));
   color: #e4ddff;
+  transition: border-color var(--duration-fast) var(--ease-out),
+              color var(--duration-fast) var(--ease-out),
+              background var(--duration-fast) var(--ease-out);
+}
+
+.hero-coords--link:hover {
+  border-color: rgba(99, 230, 211, 0.52);
+  color: #ffffff;
+  background: linear-gradient(110deg, rgba(139, 109, 240, 0.2), rgba(99, 230, 211, 0.12));
 }
 
 .status-dot {
@@ -1807,6 +1816,17 @@ main {
   width: 15px;
   height: 15px;
   color: var(--accent-2);
+}
+
+.location-link {
+  border-bottom: 1px solid transparent;
+  transition: color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out);
+}
+
+.location-link:hover {
+  color: var(--accent-2);
+  border-bottom-color: rgba(99, 230, 211, 0.55);
 }
 
 .social-list {
